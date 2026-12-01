@@ -8,12 +8,8 @@ function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false);
     const [addedToCart, setAddedToCart] = useState({});
-    const cart = useSelector((state) => state.cart.items);
-    const dispatch = useDispatch();
     const cartItems = useSelector((state) => state.cart.items);
-
-
-    const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+    const dispatch = useDispatch();
 
     const plantsArray = [
         {
@@ -248,17 +244,20 @@ function ProductList({ onHomeClick }) {
 
     const handleHomeClick = (e) => {
         e.preventDefault();
-        onHomeClick();
+        if (onHomeClick) {
+            onHomeClick(e);
+        }
     };
 
     const handleCartClick = (e) => {
         e.preventDefault();
         setShowCart(true);
+        setShowPlants(false);
     };
 
     const handlePlantsClick = (e) => {
         e.preventDefault();
-        setShowPlants(true);
+        setShowPlants(false);
         setShowCart(false);
     };
 
@@ -270,10 +269,9 @@ function ProductList({ onHomeClick }) {
         }));
     };
 
-    const handleContinueShopping = (e) => {
-        if (onContinueShopping) {
-            onContinueShopping(e);
-        }
+    const handleContinueShopping = () => {
+        setShowCart(false);
+        setShowPlants(false);
     };
 
     const calculateTotalQuantity = () => {
